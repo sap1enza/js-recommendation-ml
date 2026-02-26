@@ -5,7 +5,9 @@
     "main": "index.js",
     "type": "module",
     "scripts": {
-        "start": "browser-sync -w . --server --files 'index.html, data/*.json, js/*.js' --port 3000",
+        "build:css": "tailwindcss -i ./style.css -o ./output.css",
+        "watch:css": "tailwindcss -i ./style.css -o ./output.css --watch",
+        "start": "tailwindcss -i ./style.css -o ./output.css --watch & browser-sync -w . --server --files 'index.html, data/*.json, js/*.js, output.css' --port 3000",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "keywords": [
@@ -17,6 +19,7 @@
     "author": "",
     "license": "ISC",
     "devDependencies": {
+        "@tailwindcss/cli": "^4.2.1",
         "browser-sync": "^3.0.4"
     },
     "dependencies": {

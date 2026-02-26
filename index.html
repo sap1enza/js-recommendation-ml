@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TF.js E-commerce Recommendation System</title>
+  <link rel="stylesheet" href="output.css">
+</head>
+
+<body class="min-h-screen bg-slate-100 text-gray-900">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 px-6 py-4 sticky top-0 z-10">
+    <div class="mx-auto max-w-7xl flex items-center justify-between">
+      <div>
+        <h1 class="text-lg font-bold text-gray-900">TensorFlow.js Recommendation Model</h1>
+        <p class="text-xs text-gray-400 mt-0.5">Train and run a product recommendation model directly in the browser</p>
+      </div>
+      <span class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">Study Mode</span>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="mx-auto max-w-7xl px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+
+    <!-- ── Left: Profile + Training ── -->
+    <div class="lg:col-span-2 flex flex-col gap-5">
+
+    <!-- Customer Profile Form -->
+    <section class="card">
+      <div class="card-title">
+        <span class="step-badge bg-indigo-100 text-indigo-700">1</span>
+        Customer Profile
+      </div>
+      <form id="customerForm" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-3">
+
+        <!-- Age -->
+        <div>
+          <label class="form-label" for="age">Age</label>
+          <input class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            type="number" id="age" name="age" min="18" max="80" value="30" placeholder="18 – 80">
+        </div>
+
+        <!-- Gender -->
+        <div>
+          <label class="form-label" for="gender">Gender</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="gender" name="gender">
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+
+        <!-- Item Purchased -->
+        <div>
+          <label class="form-label" for="item">Item Purchased</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="item" name="item">
+            <option>Backpack</option>
+            <option>Belt</option>
+            <option>Blouse</option>
+            <option>Boots</option>
+            <option>Coat</option>
+            <option>Dress</option>
+            <option>Gloves</option>
+            <option>Handbag</option>
+            <option>Hat</option>
+            <option>Hoodie</option>
+            <option>Jacket</option>
+            <option>Jeans</option>
+            <option>Jewelry</option>
+            <option>Leggings</option>
+            <option>Pants</option>
+            <option>Sandals</option>
+            <option>Scarf</option>
+            <option>Shirt</option>
+            <option>Shoes</option>
+            <option>Shorts</option>
+            <option>Skirt</option>
+            <option>Sneakers</option>
+            <option>Socks</option>
+            <option>Sunglasses</option>
+            <option>Sweater</option>
+            <option>T-shirt</option>
+          </select>
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label class="form-label" for="category">Category</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="category" name="category">
+            <option>Clothing</option>
+            <option>Footwear</option>
+            <option>Accessories</option>
+            <option>Outerwear</option>
+          </select>
+        </div>
+
+        <!-- Purchase Amount -->
+        <div>
+          <label class="form-label" for="amount">Purchase Amount ($)</label>
+          <input class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            type="number" id="amount" name="amount" min="20" max="100" value="50" placeholder="20 – 100">
+        </div>
+
+        <!-- Location -->
+        <div>
+          <label class="form-label" for="location">Location</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="location" name="location">
+            <option>Alabama</option><option>Alaska</option><option>Arizona</option>
+            <option>Arkansas</option><option>California</option><option>Colorado</option>
+            <option>Connecticut</option><option>Delaware</option><option>Florida</option>
+            <option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+            <option>Illinois</option><option>Indiana</option><option>Iowa</option>
+            <option>Kansas</option><option>Kentucky</option><option>Louisiana</option>
+            <option>Maine</option><option>Maryland</option><option>Massachusetts</option>
+            <option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+            <option>Missouri</option><option>Montana</option><option>Nebraska</option>
+            <option>Nevada</option><option>New Hampshire</option><option>New Jersey</option>
+            <option>New Mexico</option><option>New York</option><option>North Carolina</option>
+            <option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+            <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option>
+            <option>South Carolina</option><option>South Dakota</option><option>Tennessee</option>
+            <option>Texas</option><option>Utah</option><option>Vermont</option>
+            <option>Virginia</option><option>Washington</option><option>West Virginia</option>
+            <option>Wisconsin</option><option>Wyoming</option>
+          </select>
+        </div>
+
+        <!-- Size -->
+        <div>
+          <label class="form-label" for="size">Size</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="size" name="size">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+          </select>
+        </div>
+
+        <!-- Color -->
+        <div>
+          <label class="form-label" for="color">Color</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="color" name="color">
+            <option>Beige</option>
+            <option>Black</option>
+            <option>Brown</option>
+            <option>Charcoal</option>
+            <option>Cyan</option>
+            <option>Gold</option>
+            <option>Gray</option>
+            <option>Green</option>
+            <option>Indigo</option>
+            <option>Ivory</option>
+            <option>Khaki</option>
+            <option>Lavender</option>
+            <option>Magenta</option>
+            <option>Maroon</option>
+            <option>Mint Green</option>
+            <option>Olive</option>
+            <option>Orange</option>
+            <option>Peach</option>
+            <option>Pink</option>
+            <option>Purple</option>
+            <option>Red</option>
+            <option>Silver</option>
+            <option>Teal</option>
+            <option>Turquoise</option>
+            <option>Violet</option>
+            <option>White</option>
+            <option>Yellow</option>
+          </select>
+        </div>
+
+        <!-- Season -->
+        <div>
+          <label class="form-label" for="season">Season</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="season" name="season">
+            <option>Spring</option>
+            <option>Summer</option>
+            <option>Fall</option>
+            <option>Winter</option>
+          </select>
+        </div>
+
+        <!-- Review Rating -->
+        <div>
+          <label class="form-label" for="rating">Review Rating</label>
+          <input class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            type="number" id="rating" name="rating" min="1" max="5" step="0.1" value="4.0" placeholder="1.0 – 5.0">
+        </div>
+
+        <!-- Subscription Status -->
+        <div>
+          <label class="form-label" for="subscription">Subscription Status</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="subscription" name="subscription">
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <!-- Discount Applied -->
+        <div>
+          <label class="form-label" for="discount">Discount Applied</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="discount" name="discount">
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <!-- Previous Purchases -->
+        <div>
+          <label class="form-label" for="prevPurchases">Previous Purchases</label>
+          <input class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            type="number" id="prevPurchases" name="prevPurchases" min="0" max="50" value="5" placeholder="0 – 50">
+        </div>
+
+        <!-- Payment Method -->
+        <div>
+          <label class="form-label" for="payment">Payment Method</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="payment" name="payment">
+            <option>Bank Transfer</option>
+            <option>Cash</option>
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+            <option>PayPal</option>
+            <option>Venmo</option>
+          </select>
+        </div>
+
+        <!-- Frequency of Purchases -->
+        <div>
+          <label class="form-label" for="frequency">Frequency of Purchases</label>
+          <select class="form-control focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            id="frequency" name="frequency">
+            <option>Weekly</option>
+            <option>Bi-Weekly</option>
+            <option>Fortnightly</option>
+            <option>Monthly</option>
+            <option>Every 3 Months</option>
+            <option>Quarterly</option>
+            <option>Annually</option>
+          </select>
+        </div>
+
+      </form>
+    </section>
+
+      <!-- Training Configuration -->
+      <section class="card">
+        <div class="card-title">
+          <span class="step-badge bg-amber-100 text-amber-700">2</span>
+          Training Configuration
+        </div>
+
+        <div class="grid grid-cols-2 gap-x-4 gap-y-3">
+
+          <div>
+            <label class="form-label" for="epochs">Epochs</label>
+            <input class="form-control focus:ring-2 focus:ring-indigo-500"
+              type="number" id="epochs" name="epochs" min="1" max="500" value="20">
+          </div>
+
+          <div>
+            <label class="form-label" for="batchSize">Batch Size</label>
+            <input class="form-control focus:ring-2 focus:ring-indigo-500"
+              type="number" id="batchSize" name="batchSize" min="1" max="512" value="32">
+          </div>
+
+          <div>
+            <label class="form-label" for="learningRate">Learning Rate</label>
+            <input class="form-control focus:ring-2 focus:ring-indigo-500"
+              type="number" id="learningRate" name="learningRate"
+              min="0.00001" max="1" step="0.0001" value="0.001">
+          </div>
+
+          <div>
+            <label class="form-label" for="validationSplit">Validation Split</label>
+            <input class="form-control focus:ring-2 focus:ring-indigo-500"
+              type="number" id="validationSplit" name="validationSplit"
+              min="0.05" max="0.5" step="0.05" value="0.2">
+          </div>
+
+          <div>
+            <label class="form-label" for="optimizer">Optimizer</label>
+            <select class="form-control focus:ring-2 focus:ring-indigo-500"
+              id="optimizer" name="optimizer">
+              <option value="adam">Adam</option>
+              <option value="sgd">SGD</option>
+              <option value="rmsprop">RMSProp</option>
+              <option value="adagrad">Adagrad</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col justify-end">
+            <label class="form-label">Options</label>
+            <div class="flex items-center gap-2 h-[38px]">
+              <input type="checkbox" id="shuffle" name="shuffle" checked
+                class="h-4 w-4 accent-indigo-600 cursor-pointer">
+              <label for="shuffle" class="text-sm text-gray-700 cursor-pointer select-none">Shuffle data</label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-row gap-3">
+        <button id="trainBtn" type="button"
+          class="btn-primary hover:bg-indigo-700">
+          Train Recommendation Model
+        </button>
+        <button id="runBtn" type="button" disabled
+          class="btn-secondary hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed">
+          Run Recommendation
+        </button>
+      </div>
+
+      <!-- Training Status -->
+      <section id="trainingStatus" class="card hidden">
+        <div class="card-title">
+          <span class="step-badge bg-green-100 text-green-700">↻</span>
+          Training Progress
+        </div>
+        <div id="trainingLog" class="space-y-1 text-xs font-mono text-gray-600 max-h-36 overflow-y-auto"></div>
+        <div id="tfvisContainer" class="mt-3"></div>
+      </section>
+
+    </div><!-- end left column -->
+
+    <!-- ── Right: Recommendations ── -->
+    <section class="card">
+      <div class="card-title">
+        <span class="step-badge bg-emerald-100 text-emerald-700">3</span>
+        Recommendations
+      </div>
+
+      <div id="recommendations">
+        <!-- Placeholder state -->
+        <div id="recommendationsPlaceholder" class="flex flex-col items-center justify-center py-8 gap-2 text-center">
+          <svg class="w-10 h-10 text-gray-200" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z" />
+          </svg>
+          <p class="text-sm text-gray-400">Train the model first, then run a recommendation to see results here.</p>
+        </div>
+
+        <!-- Results (hidden until populated by JS) -->
+        <div id="recommendationResults" class="hidden space-y-3">
+          <!-- Category bars -->
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Predicted Categories</p>
+          <div id="categoryBars" class="space-y-3"></div>
+
+          <hr class="border-gray-100 my-4">
+
+          <!-- Top items -->
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Top Items</p>
+          <div id="topItems" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TensorFlow.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.5.1/dist/tfjs-vis.umd.min.js"></script>
+  <!-- <script type="module" src="./src/index.js"></script> -->
+
+</body>
+</html>
