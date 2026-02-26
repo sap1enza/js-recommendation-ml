@@ -6,6 +6,10 @@ A browser-based machine learning study project that trains and runs a neural pro
 
 This project was built as a study tool for understanding how neural recommendation systems work. The idea is to make the model's behaviour visible and interactive: you adjust a customer profile (age, location, purchase frequency, etc.) and observe how the predicted product recommendations change in real time. Training configuration (epochs, learning rate, optimizer, etc.) is also exposed so you can experiment with how those choices affect results.
 
+<img width="1804" height="1048" alt="Captura de Tela 2026-02-26 às 19 45 55" src="https://github.com/user-attachments/assets/8a7fdee2-8501-4558-9dc6-47569d7c9bd2" />
+
+
+
 ## How it works
 
 ### Dataset
